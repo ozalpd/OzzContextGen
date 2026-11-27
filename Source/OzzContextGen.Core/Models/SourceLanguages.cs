@@ -105,6 +105,24 @@ public static class SourceLanguages
         MarkdownFence = "markdown"
     };
 
+    public static readonly SourceLanguage Svg = new()
+    {
+        Suffix = ".svg",
+        MarkdownFence = "xml",
+        BlockCommentStart = "<!--",
+        BlockCommentEnd = "-->"
+    };
+
+    public static readonly SourceLanguage Png = new() { Suffix = ".png", IsBinary = true };
+    public static readonly SourceLanguage Jpeg = new() { Suffix = ".jpeg", IsBinary = true };
+    public static readonly SourceLanguage Jpg = new() { Suffix = ".jpg", IsBinary = true };
+    public static readonly SourceLanguage Ico = new() { Suffix = ".ico", IsBinary = true };
+    public static readonly SourceLanguage Gif = new() { Suffix = ".gif", IsBinary = true };
+    public static readonly SourceLanguage Bmp = new() { Suffix = ".bmp", IsBinary = true };
+    public static readonly SourceLanguage Webp = new() { Suffix = ".webp", IsBinary = true };
+    public static readonly SourceLanguage Tiff = new() { Suffix = ".tiff", IsBinary = true };
+    public static readonly SourceLanguage Tif = new() { Suffix = ".tif", IsBinary = true };
+
     public static readonly SourceLanguage Python = new()
     {
         Suffix = ".py",
@@ -392,6 +410,16 @@ public static class SourceLanguages
             [".yml"]    = Yaml,
             [".xml"]    = Xml,
             [".md"]     = Markdown,
+            [".svg"]    = Svg,
+            [".png"]    = Png,
+            [".jpeg"]   = Jpeg,
+            [".jpg"]    = Jpg,
+            [".ico"]    = Ico,
+            [".gif"]    = Gif,
+            [".bmp"]    = Bmp,
+            [".webp"]   = Webp,
+            [".tiff"]   = Tiff,
+            [".tif"]    = Tif,
             [".py"]     = Python,
             [".pine"]   = PineScript,
             [".ctxgen"] = CtxGen,

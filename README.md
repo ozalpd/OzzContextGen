@@ -106,7 +106,8 @@ OzzContextGen/
 - Scan registered file suffixes recursively, with per-profile suffix selection and configurable excluded folders; default exclusions cover common .NET, Node, Unity, and build-cache directories
 - Save scan state and per-file settings in `.ctxgen` profiles; file changes are detected by SHA-256 content hashes, with size and timestamp checks used as a fast path
 - Choose per-file `FullPack`, `MetadataOnly`, or `Excluded` packing modes and add context notes; large files and selected generated/configuration formats default to metadata-only
-- Generate a single Markdown file with a safe-length code fence for each non-empty file and an explicit marker for empty files
+- Track common binary image formats as metadata only, without reading their content into the pack; SVG is treated as text
+- Generate a single Markdown file with a safe-length code fence for each non-empty text file and an explicit marker for empty files
 - Include relative file paths as section headers; WPF displays a Markdown preview after generating the output
 - Per-profile file type selection — choose which suffixes each `.ctxgen` profile scans; persisted between sessions
 - WPF live filtering by relative file path, a filtered-result count, and bulk packing-mode changes for filtered files
@@ -119,7 +120,9 @@ OzzContextGen/
 
 ## Supported File Types
 
-OzzContextGen recognises the following file types. All registered suffixes are scanned by default; a `.ctxgen` profile can restrict the selection. Files are wrapped in the corresponding Markdown fence. Comment delimiters are stored for the planned **source trimming** feature.
+OzzContextGen recognises the following file types. All registered suffixes are scanned by default; a `.ctxgen` profile can restrict the selection, so existing profiles with an explicit selection must include image suffixes to scan them. Text files use the corresponding Markdown fence when fully packed. Comment delimiters are stored for the planned **source trimming** feature.
+
+Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are identified by their suffix and always packed as metadata only, even when `FullPack` is requested. Exclusions and context notes still apply. SVG is text and follows the normal packing mode rules.
 
 | Suffix | Markdown Fence | Line Comment | Block Comment | XML Doc |
 |---|---|---|---|---|
@@ -137,6 +140,7 @@ OzzContextGen recognises the following file types. All registered suffixes are s
 | `.ts` | `typescript` | `//` | `/* */` | `///` |
 | `.xaml` | `xml` | — | `<!-- -->` | — |
 | `.xml` | `xml` | — | `<!-- -->` | — |
+| `.svg` | `xml` | — | `<!-- -->` | — |
 | `.ctxgen` | `json` | — | — | — |
 | `.md` | `markdown` | — | — | — |
 | `.pine` | `pine` | `//` | — | — |

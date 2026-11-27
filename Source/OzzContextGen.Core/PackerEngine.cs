@@ -129,8 +129,12 @@ public class PackerEngine
 
                 sb.AppendLine($"### FILE: {relativePath}");
 
+                var language = SourceLanguages.TryGet(Path.GetExtension(relativePath));
+                if (language?.IsBinary == true)
+                    sb.AppendLine("Binary image file");
+
                 AppendContextNote(sb, file);
-                if (file.PackingMode == PackingMode.MetadataOnly)
+                if (language?.IsBinary == true || file.PackingMode == PackingMode.MetadataOnly)
                 {
                     continue; // Skip reading the file content
                 }
@@ -143,8 +147,7 @@ public class PackerEngine
                     continue;
                 }
 
-                string suffix = Path.GetExtension(relativePath);
-                string fence = SourceLanguages.TryGet(suffix)?.MarkdownFence ?? "text";
+                string fence = language?.MarkdownFence ?? "text";
 
                 try
                 {
@@ -249,6 +252,7 @@ public class PackerEngine
     {
         public string Name { get; set; } = string.Empty;
         public bool IsDirectory { get; set; }
+        public bool IsBinary { get; set; }
         public string ContextNote { get; set; } = string.Empty;
         public Dictionary<string, TreeNode> Children { get; } = new(StringComparer.OrdinalIgnoreCase);
     }
@@ -278,6 +282,7 @@ public class PackerEngine
                     {
                         Name = part,
                         IsDirectory = !isFile,
+                        IsBinary = isFile && appendContextNote && SourceLanguages.TryGet(Path.GetExtension(fileEntry.RelativePath))?.IsBinary == true,
                         ContextNote = appendContextNote ? fileEntry.ContextNote : string.Empty
                     };
                     current.Children[part] = child;
@@ -303,14 +308,12 @@ public class PackerEngine
             }
             else
             {
-                if (string.IsNullOrWhiteSpace(node.ContextNote))
-                {
-                    sb.AppendLine($"{indent}{node.Name}");
-                }
-                else
-                {
-                    sb.AppendLine($"{indent}{node.Name} | ContextNote: {node.ContextNote}");
-                }
+                sb.Append($"{indent}{node.Name}");
+                if (node.IsBinary)
+                    sb.Append(" | Binary image file");
+                if (!string.IsNullOrWhiteSpace(node.ContextNote))
+                    sb.Append($" | ContextNote: {node.ContextNote}");
+                sb.AppendLine();
             }
         }
     }

@@ -1,13 +1,16 @@
 namespace OzzContextGen.Core.Models;
 
 /// <summary>
-/// Describes a source file type: its file suffix, Markdown fence language identifier,
-/// and comment delimiters used for source trimming (TrimComments / TrimXmlDocs).
+/// Describes a file type: its suffix, whether it is binary, and, for text files,
+/// its Markdown fence and comment delimiters used for source trimming.
 /// </summary>
 public record SourceLanguage
 {
     /// <summary>File extension including the dot, e.g. ".cs", ".xaml", ".sql".</summary>
     public string Suffix { get; init; } = string.Empty;
+
+    /// <summary>Whether files with this suffix must be packed as metadata only.</summary>
+    public bool IsBinary { get; init; }
 
     /// <summary>Markdown fenced code block language tag, e.g. "csharp", "xml", "sql".</summary>
     public string MarkdownFence { get; init; } = string.Empty;

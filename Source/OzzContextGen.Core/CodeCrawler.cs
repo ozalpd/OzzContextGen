@@ -46,9 +46,10 @@
             try
             {
                 var tmpList = new List<string>();
+                var directoryFiles = Directory.GetFiles(path);
                 foreach (var suffix in Suffixes)
                 {
-                    tmpList.AddRange(Directory.GetFiles(path, $"*{suffix}"));
+                    tmpList.AddRange(directoryFiles.Where(f => Path.GetFileName(f).EndsWith(suffix, StringComparison.OrdinalIgnoreCase)));
                 }
 
                 // 1. Specific priority file names (e.g., package.json, tsconfig.json)

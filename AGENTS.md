@@ -13,9 +13,9 @@ OzzContextGen scans source code files in a local directory or repository and gen
 ```
 Source/
 ├── OzzContextGen.Core/        # Platform-agnostic: scanning, packing, state
-│   ├── CodeCrawler.cs             # Recursive file scanner (suffixes driven by SourceLanguages)
+│   ├── CodeCrawler.cs             # Recursive file scanner (case-insensitive suffixes driven by SourceLanguages)
 │   ├── CtxDefaults.cs             # Centralized default configurations, exclusions, and sample system prompts
-│   ├── PackerEngine.cs            # Markdown generator; resolves fence via SourceLanguages.TryGet
+│   ├── PackerEngine.cs            # Markdown generator; resolves file type via SourceLanguages.TryGet and never packs binary content
 │   ├── StateService.cs            # .ctxgen profile load/save + file-change diff
 │   ├── TokenEstimator.cs          # Heuristic LLM token estimator
 │   ├── Helpers/
@@ -26,9 +26,9 @@ Source/
 │       ├── ContextStateProfile.cs     # Root profile record; includes TrackedFiles, ExcludedFolders, LatestSourceWriteAt, metadata & prompts
 │       ├── Enums.cs                   # ChangeType (New/Modified/Unchanged/Deleted) + PackingMode (Excluded/MetadataOnly/FullPack) + PackLayout (FilesOnly/TreeOnly/TreeAndFiles)
 │       ├── FileChangeSummary.cs       # Diff result record; inherits FileContextEntry; adds AbsolutePath and ChangeType
-│       ├── FileContextEntry.cs        # Per-file metadata: RelativePath, LastWriteTime, FileHash (SHA-256 hex, authoritative change detector), FileSize, ContextNote, PackingMode (lazy-defaults to FullPack/MetadataOnly based on size)
-│       ├── SourceLanguage.cs          # Record: Suffix, MarkdownFence, comment delimiters, XmlDocPrefix
-│       ├── SourceLanguages.cs         # Static registry of 45 built-in SourceLanguage definitions
+│       ├── FileContextEntry.cs        # Per-file metadata and PackingMode; binary files are always effectively MetadataOnly or Excluded
+│       ├── SourceLanguage.cs          # Record: Suffix, IsBinary, MarkdownFence, comment delimiters, XmlDocPrefix
+│       ├── SourceLanguages.cs         # Case-insensitive suffix registry of source and image file types
 │       └── TokenEstimate.cs           # Heuristic token breakdown record (Ascii, Extended Latin, CJK, Other)
 ├── OzzContextGen.CLI/         # Console frontend (-s, -o, -c, -n flags)
 ├── OzzContextGen.WPF/         # WPF MVVM frontend
@@ -85,10 +85,11 @@ Source/
 
 ## Implemented Features
 
-- Recursive source file scanning with configurable suffixes and excluded folder list (`CodeCrawler`)
-- `SourceLanguage` record + `SourceLanguages` static registry — 45 built-in file type definitions mapping suffix → Markdown fence + comment delimiters + `XmlDocPrefix`
-- Single Markdown output with per-file fenced code blocks; fence language resolved dynamically via `SourceLanguages.TryGet` (`PackerEngine`)
-- Profile-aware `PackerEngine` overload — uses `ContextStateProfile.SelectedSuffixes` (falls back to all registered suffixes when empty)
+- Recursive file scanning with case-insensitive configurable suffixes and excluded folder list (`CodeCrawler`)
+- `SourceLanguage` record + `SourceLanguages` static registry map suffixes to `IsBinary`, Markdown fences, comment delimiters, and `XmlDocPrefix`
+- Single Markdown output with per-file fenced code blocks for fully packed text; fence language resolved dynamically via `SourceLanguages.TryGet` (`PackerEngine`)
+- Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are classified by suffix and always packed as metadata only, even when `FullPack` is requested; exclusions and notes are respected. `TreeOnly` annotates binary entries. SVG is text and uses an XML fence under normal packing rules. `StateService` still reads binary bytes for SHA-256 change tracking.
+- Profile-aware `PackerEngine` overload — uses `ContextStateProfile.SelectedSuffixes` (falls back to all registered suffixes when empty); profiles with explicit selections must include the image suffixes they want to scan
 - `.ctxgen` JSON profile files with `SelectedSuffixes` persisting the user’s file-type selection between sessions (`StateService`, `ContextStateProfile`)
 - File-change diff analysis: New / Modified / Unchanged / Deleted (`StateService.AnalyzeChangesAsync`); content-based via SHA-256 `FileHash` (size + timestamp are only a fast path); `LatestSourceWriteAt` on the profile records the newest file write time observed, for comparison with `LastPackedAt`; per-file state stored as `FileContextEntry` (includes `ContextNote` for optional per-file annotations)
 - WPF MVVM GUI: browse source, open/save profile, analyze changes, pack context; round-trips `ProfileName` and `SelectedSuffixes` on save

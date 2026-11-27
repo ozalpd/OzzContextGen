@@ -22,15 +22,15 @@ OzzContextGen is a .NET 10 developer utility that scans source code files and ge
 
 | Type | Responsibility |
 |---|---|
-| `CodeCrawler` | Recursively scans a directory for files matching configured suffixes. Excludes `bin`, `obj`, `.git`, `.vs`, `packages`, `node_modules`, `Library`, `Temp`, etc. by default; accepts custom excluded folders. Suffixes are driven by `SourceLanguages.All.Keys` by default. Prioritizes project descriptors (`PrioritySuffixes`) and manifests (`PriorityFileNames`) before normal files. |
+| `CodeCrawler` | Recursively scans a directory for files matching configured suffixes case-insensitively. Excludes `bin`, `obj`, `.git`, `.vs`, `packages`, `node_modules`, `Library`, `Temp`, etc. by default; accepts custom excluded folders. Suffixes are driven by `SourceLanguages.All.Keys` by default. Prioritizes project descriptors (`PrioritySuffixes`) and manifests (`PriorityFileNames`) before normal files. |
 | `CtxDefaults` | Static class holding default fallback configurations (`ExcludedFolders`, `PrioritySuffixes`, `PriorityFileNames`), default system prompt, and curated sample system prompts. |
-| `PackerEngine` | Produces a single Markdown document with fenced code blocks and relative-path headers. Resolves the fence language via `SourceLanguages.TryGet`. Generates an optional token-efficient plain indented project hierarchy based on `ContextStateProfile.Layout` (`FilesOnly`, `TreeOnly`, `TreeAndFiles`). Profile-aware overload uses `ContextStateProfile.SelectedSuffixes`. Planned: `TrimComments` and `TrimXmlDocs` flags for source trimming. |
-| `SourceLanguage` | Immutable record describing one file type: `Suffix`, `MarkdownFence`, `LineComment`, `BlockCommentStart`, `BlockCommentEnd`, `XmlDocPrefix`. |
-| `SourceLanguages` | Static registry of 45 built-in `SourceLanguage` definitions, keyed by suffix (case-insensitive). Exposes `All` dictionary and `TryGet(suffix)`. |
+| `PackerEngine` | Produces a single Markdown document with fenced code blocks for fully packed text and relative-path headers. Resolves file types via `SourceLanguages.TryGet`; binary files are always metadata-only and never read as text. Generates an optional token-efficient plain indented project hierarchy based on `ContextStateProfile.Layout` (`FilesOnly`, `TreeOnly`, `TreeAndFiles`); `TreeOnly` annotates binary files. Profile-aware overload uses `ContextStateProfile.SelectedSuffixes`. Planned: `TrimComments` and `TrimXmlDocs` flags for source trimming. |
+| `SourceLanguage` | Immutable record describing one file type: `Suffix`, `IsBinary`, `MarkdownFence`, `LineComment`, `BlockCommentStart`, `BlockCommentEnd`, `XmlDocPrefix`. |
+| `SourceLanguages` | Static registry of source and image file types, keyed by suffix (case-insensitive). Exposes `All` dictionary and `TryGet(suffix)`. |
 | `StateService` | Loads/saves `.ctxgen` JSON profile files and computes `FileChangeSummary` diffs (`AnalyzeChangesAsync`; content-based via SHA-256 `FileHash`). |
 | `ChangeAnalysis` | Result of `AnalyzeChangesAsync`: `Changes` list + `LatestSourceWriteAt` (newest file write time observed on disk). |
 | `ContextStateProfile` | Root profile model (record, own file). Contains `TrackedFiles`, `SelectedSuffixes` (persisted suffix selection), `ExcludedFolders` (custom folder exclusions), `Layout` (`PackLayout`), `LayoutHeader` (custom tree section header), `ProfileName`, `TargetSourcePath`, `LastPackedAt`, `LatestSourceWriteAt`, `RepoUrl`, `License`, `IsOpenSource`, `Description`, `SystemPrompt`. |
-| `FileContextEntry` | Per-file metadata record: `RelativePath`, `LastWriteTime`, `FileHash` (SHA-256 hex, authoritative change detector), `FileSize`, `ContextNote`, `PackingMode` (lazy-defaults to `FullPack` / `MetadataOnly` based on file size). |
+| `FileContextEntry` | Per-file metadata record: `RelativePath`, `LastWriteTime`, `FileHash` (SHA-256 hex, authoritative change detector), `FileSize`, `ContextNote`, `PackingMode` (lazy default based on file type and size). Binary files are effectively `MetadataOnly` even when `FullPack` is requested; `Excluded` remains available. |
 | `FileChangeSummary` | Diff result per file: `AbsolutePath`, `ChangeType` (New / Modified / Unchanged / Deleted). Inherits `FileContextEntry` (and therefore `PackingMode`). |
 | `EnumValueItem<T>` | Pairs an enum value with its localized display string; used for binding enum collections to UI controls. |
 | `EnumExtensions` | Extension methods on `Enum`: `GetDisplayValue`, `GetAttribute<T>`, `GetValues<T>`, `GetOrderedValues<T>`, `GetDisplayOrder`. All are `this Enum` extensions. |
@@ -38,7 +38,9 @@ OzzContextGen is a .NET 10 developer utility that scans source code files and ge
 
 ### Profile Files
 
-Scan state is persisted as `.ctxgen` files (JSON). `StateService.LoadProfileAsync` / `SaveProfileAsync` handle serialization. `ContextStateProfile` lives in its own file (`Models/ContextStateProfile.cs`). The `SelectedSuffixes` property stores the user’s suffix selection per profile; an empty list means all `SourceLanguages`-registered suffixes are used.
+Scan state is persisted as `.ctxgen` files (JSON). `StateService.LoadProfileAsync` / `SaveProfileAsync` handle serialization. `ContextStateProfile` lives in its own file (`Models/ContextStateProfile.cs`). The `SelectedSuffixes` property stores the user’s suffix selection per profile; an empty list means all `SourceLanguages`-registered suffixes are used. Profiles with explicit selections must include any image suffixes they want to scan.
+
+Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are classified by suffix and included as metadata only, with exclusions and context notes respected. SVG is text and uses an XML fence under normal packing rules. Binary content must never be inserted into the Markdown pack, though `StateService` reads its bytes for SHA-256 change tracking.
 
 ## Key Constraints
 

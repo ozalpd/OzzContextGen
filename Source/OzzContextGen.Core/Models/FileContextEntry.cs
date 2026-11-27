@@ -34,19 +34,26 @@ public record FileContextEntry
             {
                 _fileInclusionMode = GetDefaultPackingMode();
             }
-            return _fileInclusionMode.Value;
+            return _fileInclusionMode == PackingMode.FullPack && IsBinary
+                ? PackingMode.MetadataOnly
+                : _fileInclusionMode.Value;
         }
 
         set => _fileInclusionMode = value;
     }
     PackingMode? _fileInclusionMode;
 
+    private bool IsBinary => SourceLanguages.TryGet(Path.GetExtension(RelativePath))?.IsBinary == true;
+
     /// <summary>
-    /// Returns <see cref="PackingMode.FullPack"/> for files under 32,678 bytes,
-    /// <see cref="PackingMode.MetadataOnly"/> otherwise.
+    /// Returns <see cref="PackingMode.MetadataOnly"/> for binary and selected file types,
+    /// or for files at least 32,678 bytes; otherwise returns <see cref="PackingMode.FullPack"/>.
     /// </summary>
     public PackingMode GetDefaultPackingMode()
     {
+        if (IsBinary)
+            return PackingMode.MetadataOnly;
+
         foreach (var (suffix, note) in nonFullPacks)
         {
             if (RelativePath.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
