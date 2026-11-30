@@ -226,6 +226,9 @@
                     </Viewbox>
                 </StackPanel>
             </Button>
+            <CheckBox Grid.Row="4" Grid.ColumnSpan="2" Margin="8,4"
+                                  Content="{x:Static i18n:LocalizedStrings.IncludeImages}"
+                                  IsChecked="{Binding IncludeImages, Mode=TwoWay}"/>
             <Border Width="8" Background="Transparent" />
             <Separator/>
             <Border Width="8" Background="Transparent" />

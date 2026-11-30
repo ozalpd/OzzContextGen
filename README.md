@@ -106,7 +106,7 @@ OzzContextGen/
 - Scan registered file suffixes recursively, with per-profile suffix selection and configurable excluded folders; default exclusions cover common .NET, Node, Unity, and build-cache directories
 - Save scan state and per-file settings in `.ctxgen` profiles; file changes are detected by SHA-256 content hashes, with size and timestamp checks used as a fast path
 - Choose per-file `FullPack`, `MetadataOnly`, or `Excluded` packing modes and add context notes; large files and selected generated/configuration formats default to metadata-only
-- Track common binary image formats as metadata only, without reading their content into the pack; SVG is treated as text
+- Optionally scan and include common binary image formats as metadata only, without reading their content into the pack; image scanning is off by default and SVG remains a text file
 - Generate a single Markdown file with a safe-length code fence for each non-empty text file and an explicit marker for empty files
 - Include relative file paths as section headers; WPF displays a Markdown preview after generating the output
 - Per-profile file type selection — choose which suffixes each `.ctxgen` profile scans; persisted between sessions
@@ -120,9 +120,9 @@ OzzContextGen/
 
 ## Supported File Types
 
-OzzContextGen recognises the following file types. All registered suffixes are scanned by default; a `.ctxgen` profile can restrict the selection, so existing profiles with an explicit selection must include image suffixes to scan them. Text files use the corresponding Markdown fence when fully packed. Comment delimiters are stored for the planned **source trimming** feature.
+OzzContextGen recognises the following file types. Registered text suffixes are scanned by default; binary image suffixes are scanned only when **Include images** is enabled in the profile. A profile's `SelectedSuffixes` further restricts which suffixes are eligible. Text files use the corresponding Markdown fence when fully packed. Comment delimiters are stored for the planned **source trimming** feature.
 
-Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are identified by their suffix and always packed as metadata only, even when `FullPack` is requested. Exclusions and context notes still apply. SVG is text and follows the normal packing mode rules.
+Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are excluded from scanning by default. When **Include images** is enabled and their suffixes are selected, they are included as metadata only, even when `FullPack` is requested; their binary contents are never read into the pack. Exclusions and context notes still apply. SVG is text, not a binary image, and follows the normal packing mode rules.
 
 | Suffix | Markdown Fence | Line Comment | Block Comment | XML Doc |
 |---|---|---|---|---|

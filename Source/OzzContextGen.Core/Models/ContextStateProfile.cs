@@ -44,6 +44,9 @@ public record ContextStateProfile
     /// <summary>Markdown output layout (files only, tree only, or tree and files).</summary>
     public PackLayout Layout { get; set; } = PackLayout.FilesOnly;
 
+    /// <summary>Indicates whether to include binary image entries as metadata in the generated markdown.</summary>
+    public bool IncludeImages { get; set; } = false;
+
     /// <summary>
     /// Optional header text to display above the project structure tree in the generated markdown.
     /// </summary>

@@ -191,6 +191,20 @@ public class MainViewModel : AbstractViewModel
     }
     private PackLayout _layout = PackLayout.FilesOnly;
 
+    public bool IncludeImages
+    {
+        get => _includeImages;
+        set
+        {
+            if (_includeImages != value)
+            {
+                _includeImages = value;
+                RaisePropertyChanged(nameof(IncludeImages));
+            }
+        }
+    }
+    private bool _includeImages;
+
     public string LayoutHeader
     {
         get => _layoutHeader;
@@ -416,6 +430,7 @@ public class MainViewModel : AbstractViewModel
         SystemPrompt = profile.SystemPrompt;
         LayoutHeader = profile.LayoutHeader;
         Layout = profile.Layout;
+        IncludeImages = profile.IncludeImages;
         AddRecentProject(ProfilePath);
 
         if (CanAnalyzeChanges())
@@ -448,6 +463,7 @@ public class MainViewModel : AbstractViewModel
             ? new ContextStateProfile()
             : await _stateService.LoadProfileAsync(ProfilePath);
 
+        profile.IncludeImages = IncludeImages;
         _currentProfile = profile;
 
         // 2. Çekirdek motordan dosya listesini al ve analiz et
@@ -458,6 +474,12 @@ public class MainViewModel : AbstractViewModel
         var suffixes = profile.SelectedSuffixes.Count > 0
             ? profile.SelectedSuffixes.ToArray()
             : SourceLanguages.All.Keys.ToArray();
+        if (!profile.IncludeImages)
+        {
+            suffixes = suffixes
+                .Where(suffix => SourceLanguages.TryGet(suffix)?.IsBinary != true)
+                .ToArray();
+        }
         var codeCrawler = new CodeCrawler(suffixes, profile.ExcludedFolders);
         var csFiles = codeCrawler.GetCodeFiles(ResolvedSourcePath).ToList();
 
@@ -510,6 +532,7 @@ public class MainViewModel : AbstractViewModel
         _currentProfile.SystemPrompt = SystemPrompt;
         _currentProfile.LayoutHeader = LayoutHeader;
         _currentProfile.Layout = Layout;
+        _currentProfile.IncludeImages = IncludeImages;
 
         // Triggering PackerEngine (async to avoid UI freezing)
         string markdownResult = await PackerEngine.PackSourceCodeAsync(selectedFiles, ResolvedSourcePath, message =>
@@ -573,7 +596,8 @@ public class MainViewModel : AbstractViewModel
             Description = Description,
             SystemPrompt = SystemPrompt,
             LayoutHeader = LayoutHeader,
-            Layout = Layout
+            Layout = Layout,
+            IncludeImages = IncludeImages
         };
 
         await _stateService.SaveProfileAsync(ProfilePath, newProfile);

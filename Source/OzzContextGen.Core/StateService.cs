@@ -102,6 +102,12 @@ public class StateService
         // 2. Find profile entries no longer present on disk
         foreach (var oldRelativePath in oldProfile.TrackedFiles.Keys)
         {
+            if (!oldProfile.IncludeImages
+                && SourceLanguages.TryGet(Path.GetExtension(oldRelativePath))?.IsBinary == true)
+            {
+                continue;
+            }
+
             string fullPath = Path.Combine(sourcePath, oldRelativePath);
             if (!diskFileSet.Contains(fullPath))
             {

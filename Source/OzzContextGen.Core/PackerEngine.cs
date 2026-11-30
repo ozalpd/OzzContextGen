@@ -28,6 +28,13 @@ public class PackerEngine
         var suffixes = profile != null && profile.SelectedSuffixes.Count > 0
             ? profile.SelectedSuffixes.ToArray()
             : SourceLanguages.All.Keys.ToArray();
+        if (profile?.IncludeImages != true)
+        {
+            suffixes = suffixes
+                .Where(suffix => SourceLanguages.TryGet(suffix)?.IsBinary != true)
+                .ToArray();
+        }
+
         IEnumerable<string> excludedFolders = profile != null && profile.ExcludedFolders.Count > 0
             ? profile.ExcludedFolders
             : CodeCrawler.DefaultExcludedFolders;
@@ -42,6 +49,13 @@ public class PackerEngine
 
     public static async Task<string> PackSourceCodeAsync(List<FileContextEntry> codeFiles, string sourcePath, Action<string>? progressAction, ContextStateProfile? profile = null)
     {
+        if (profile?.IncludeImages != true)
+        {
+            codeFiles = codeFiles
+                .Where(file => SourceLanguages.TryGet(Path.GetExtension(file.RelativePath))?.IsBinary != true)
+                .ToList();
+        }
+
         progressAction?.Invoke(string.Format(LocalizedStrings.FoundFiles, codeFiles.Count));
 
         var sb = new StringBuilder();

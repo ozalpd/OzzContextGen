@@ -375,6 +375,9 @@
   <data name="PackLayout" xml:space="preserve">
     <value>Pack Layout:</value>
   </data>
+  <data name="IncludeImages" xml:space="preserve">
+    <value>Include images</value>
+  </data>
   <data name="FilesOnly" xml:space="preserve">
     <value>Files Only</value>
   </data>

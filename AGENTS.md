@@ -23,7 +23,7 @@ Source/
 │   │   └── FileExtensions.cs          # ToFileSize extension on int/long (Bytes / KB / MB / GB)
 │   └── Models/
 │       ├── ChangeAnalysis.cs          # AnalyzeChangesAsync result: List<FileChangeSummary> + LatestSourceWriteAt
-│       ├── ContextStateProfile.cs     # Root profile record; includes TrackedFiles, ExcludedFolders, LatestSourceWriteAt, metadata & prompts
+│       ├── ContextStateProfile.cs     # Root profile record; includes TrackedFiles, ExcludedFolders, IncludeImages, LatestSourceWriteAt, metadata & prompts
 │       ├── Enums.cs                   # ChangeType (New/Modified/Unchanged/Deleted) + PackingMode (Excluded/MetadataOnly/FullPack) + PackLayout (FilesOnly/TreeOnly/TreeAndFiles)
 │       ├── FileChangeSummary.cs       # Diff result record; inherits FileContextEntry; adds AbsolutePath and ChangeType
 │       ├── FileContextEntry.cs        # Per-file metadata and PackingMode; binary files are always effectively MetadataOnly or Excluded
@@ -88,11 +88,11 @@ Source/
 - Recursive file scanning with case-insensitive configurable suffixes and excluded folder list (`CodeCrawler`)
 - `SourceLanguage` record + `SourceLanguages` static registry map suffixes to `IsBinary`, Markdown fences, comment delimiters, and `XmlDocPrefix`
 - Single Markdown output with per-file fenced code blocks for fully packed text; fence language resolved dynamically via `SourceLanguages.TryGet` (`PackerEngine`)
-- Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are classified by suffix and always packed as metadata only, even when `FullPack` is requested; exclusions and notes are respected. `TreeOnly` annotates binary entries. SVG is text and uses an XML fence under normal packing rules. `StateService` still reads binary bytes for SHA-256 change tracking.
-- Profile-aware `PackerEngine` overload — uses `ContextStateProfile.SelectedSuffixes` (falls back to all registered suffixes when empty); profiles with explicit selections must include the image suffixes they want to scan
-- `.ctxgen` JSON profile files with `SelectedSuffixes` persisting the user’s file-type selection between sessions (`StateService`, `ContextStateProfile`)
+- Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`, `.tiff`) are not scanned by default. `ContextStateProfile.IncludeImages` opts into scanning them; selected images are always metadata-only, even when `FullPack` is requested. `TreeOnly` annotates included binary entries. SVG is text and uses an XML fence under normal packing rules. Binary bytes are read for SHA-256 change tracking only when image scanning is enabled.
+- Profile-aware `PackerEngine` overload — uses `ContextStateProfile.SelectedSuffixes` (falls back to registered text suffixes plus images when `IncludeImages` is enabled); profiles with explicit selections also need matching image suffixes selected
+- `.ctxgen` JSON profile files persist `SelectedSuffixes` and `IncludeImages` between sessions (`StateService`, `ContextStateProfile`)
 - File-change diff analysis: New / Modified / Unchanged / Deleted (`StateService.AnalyzeChangesAsync`); content-based via SHA-256 `FileHash` (size + timestamp are only a fast path); `LatestSourceWriteAt` on the profile records the newest file write time observed, for comparison with `LastPackedAt`; per-file state stored as `FileContextEntry` (includes `ContextNote` for optional per-file annotations)
-- WPF MVVM GUI: browse source, open/save profile, analyze changes, pack context; round-trips `ProfileName` and `SelectedSuffixes` on save
+- WPF MVVM GUI: browse source, open/save profile, analyze changes, pack context; round-trips `ProfileName`, `SelectedSuffixes`, and `IncludeImages` on save
 - Per-file `RelativePath` filtering in the DataGrid via `SearchText` property and `FilteredFiles` (`ICollectionView`) in `MainViewModel`; filter is case-insensitive substring match, refreshed on every keystroke
 - Bulk packing mode editor (`BulkPackingModeEdit` dialog + `BulkPackingModeEditVM`): applies a chosen `PackingMode` to all currently-filtered files at once; command is only enabled when the filter produces at least one result
 - Per-profile folder exclusions with dialog editor (`ExcludedFoldersEdit`) and fallback defaults (`CtxDefaults`)

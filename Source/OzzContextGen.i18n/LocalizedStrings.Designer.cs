@@ -500,7 +500,16 @@ namespace OzzContextGen.i18n {
                 return ResourceManager.GetString("PackLayout", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Include images.
+        /// </summary>
+        public static string IncludeImages {
+            get {
+                return ResourceManager.GetString("IncludeImages", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Parameter Error.
         /// </summary>
