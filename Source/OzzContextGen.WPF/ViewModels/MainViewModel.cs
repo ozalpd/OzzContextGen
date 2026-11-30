@@ -295,6 +295,28 @@ public class MainViewModel : AbstractViewModel
     }
     private string _statusMessage = LocalizedStrings.Ready;
 
+    public string ChangeCountText
+    {
+        get => _changeCountText;
+        private set
+        {
+            _changeCountText = value;
+            RaisePropertyChanged(nameof(ChangeCountText));
+        }
+    }
+    private string _changeCountText = string.Empty;
+
+    public string ChangeCountTooltip
+    {
+        get => _changeCountTooltip;
+        private set
+        {
+            _changeCountTooltip = value;
+            RaisePropertyChanged(nameof(ChangeCountTooltip));
+        }
+    }
+    private string _changeCountTooltip = string.Empty;
+
     public string TokenEstimateText
     {
         get => _tokenEstimateText;
@@ -386,6 +408,8 @@ public class MainViewModel : AbstractViewModel
         get => _sourcePath;
         set
         {
+            if (_sourcePath != value)
+                ChangeCountText = string.Empty;
             _sourcePath = value;
             RaisePropertyChanged(nameof(SourcePath));
             RaisePropertyChanged(nameof(ResolvedSourcePath));
@@ -421,6 +445,7 @@ public class MainViewModel : AbstractViewModel
         }
 
         var profile = await _stateService.LoadProfileAsync(ProfilePath);
+        ChangeCountText = string.Empty;
         _currentProfile = profile;
         SourcePath = profile.TargetSourcePath;
         RepoUrl = profile.RepoUrl;
@@ -455,6 +480,7 @@ public class MainViewModel : AbstractViewModel
         }
 
         StatusMessage = $"{LocalizedStrings.ScanningAnalyzingChanges}";
+        ChangeCountText = string.Empty;
         TrackedFiles.Clear();
 
         // 1. Mevcut profil varsa yükle, yoksa yeni oluştur
@@ -490,6 +516,12 @@ public class MainViewModel : AbstractViewModel
         {
             TrackedFiles.Add(new FileChangeViewModel(change));
         }
+
+        int newCount = analysis.Changes.Count(change => change.Change == ChangeType.New);
+        int modifiedCount = analysis.Changes.Count(change => change.Change == ChangeType.Modified);
+        int deletedCount = analysis.Changes.Count(change => change.Change == ChangeType.Deleted);
+        ChangeCountTooltip = string.Format(LocalizedStrings.ChangeCountTooltip, newCount, modifiedCount, deletedCount);
+        ChangeCountText = string.Format(LocalizedStrings.ChangeCount, newCount + modifiedCount + deletedCount);
 
         StatusMessage = string.Format(LocalizedStrings.ScanningFinished, TrackedFiles.Count);
         SaveProfileCommand.RaiseCanExecuteChanged();

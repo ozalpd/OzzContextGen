@@ -552,6 +552,18 @@
             <StatusBarItem>
                 <TextBlock Text="{Binding TokenEstimateText}" ToolTip="{Binding TokenEstimateTooltip}"/>
             </StatusBarItem>
+            <StatusBarItem>
+                <StatusBarItem.Style>
+                    <Style TargetType="StatusBarItem">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ChangeCountText}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StatusBarItem.Style>
+                <TextBlock Text="{Binding ChangeCountText}" ToolTip="{Binding ChangeCountTooltip}"/>
+            </StatusBarItem>
         </StatusBar>
     </Grid>
 

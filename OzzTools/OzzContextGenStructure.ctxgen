@@ -1,14 +1,15 @@
 ﻿{
   "ProfileName": "Default Profile",
   "TargetSourcePath": "..\\..\\OzzContextGen",
-  "LatestSourceWriteAt": "2026-11-07T07:53:06.2282192+03:00",
-  "LastPackedAt": "2026-11-07T07:54:12.3373027+03:00",
+  "LatestSourceWriteAt": "2026-12-01T02:55:10.8294074+03:00",
+  "LastPackedAt": "2026-12-01T02:55:43.0854554+03:00",
   "RepoUrl": "https://github.com/ozalpd/OzzContextGen",
   "License": "MIT",
   "IsOpenSource": null,
   "Description": "",
   "SystemPrompt": "",
   "Layout": 10,
+  "IncludeImages": false,
   "LayoutHeader": "OzzContextGen Repository Structure",
   "SelectedSuffixes": [],
   "ExcludedFolders": [
@@ -30,49 +31,65 @@
   "TrackedFiles": {
     "AGENTS.md": {
       "RelativePath": "AGENTS.md",
-      "LastWriteTime": "2026-10-18T20:28:47.9513439+03:00",
-      "FileHash": "60AFA7020B8245058AF2CE021E18BBAD4D4007C624B7C842FA10DBD2BC3F4C6C",
-      "FileSize": 9239,
+      "LastWriteTime": "2026-12-01T02:43:04.5541356+03:00",
+      "FileHash": "881FE4B8FD73CC02809D2B85E7CB6F55F03BF5021DD95E0C34988A007CE84FF0",
+      "FileSize": 10507,
       "ContextNote": "This file is a markdown document and may not contain source code.",
       "PackingMode": 10
     },
     "CHANGELOG.md": {
       "RelativePath": "CHANGELOG.md",
-      "LastWriteTime": "2026-09-28T20:54:00.785829+03:00",
-      "FileHash": "B8B9FEC3841A071F2EC00EE7F76B4958F5E770CED869C87E8F20504C8BA20C4C",
-      "FileSize": 12094,
+      "LastWriteTime": "2026-11-18T11:41:26.9804801+03:00",
+      "FileHash": "A77972A223B5CCADA9355AFF251B6A23B3C39AB67DD1DDA0BAA1CEFF24599215",
+      "FileSize": 13005,
       "ContextNote": "This file is a markdown document and may not contain source code.",
       "PackingMode": 10
     },
     "README.md": {
       "RelativePath": "README.md",
-      "LastWriteTime": "2026-09-28T20:54:11.4476582+03:00",
-      "FileHash": "E4CEC465E4FD75D39FD63AD18AFBB5D78140D69ED5594520D0EC219655893F28",
-      "FileSize": 10187,
+      "LastWriteTime": "2026-12-01T02:50:46.2359176+03:00",
+      "FileHash": "05D5F5713F272E6943CF50A5435E458519BB935FBCFBA3098E432055C6B216EC",
+      "FileSize": 12212,
       "ContextNote": "This file is a markdown document and may not contain source code.",
       "PackingMode": 10
     },
     ".github\\copilot-instructions.md": {
       "RelativePath": ".github\\copilot-instructions.md",
-      "LastWriteTime": "2026-10-18T20:28:47.9667208+03:00",
-      "FileHash": "A8C3274F82BC43E40F443B343821176F8DAB77B0986AF07226F578E075D7B1DE",
-      "FileSize": 7429,
+      "LastWriteTime": "2026-12-01T02:43:04.6676441+03:00",
+      "FileHash": "F9BA0CD7EBD80CD0D1633E04B346BA429D53439D13F2B3EF6D45E56BD4569718",
+      "FileSize": 9401,
       "ContextNote": "This file is a markdown document and may not contain source code.",
       "PackingMode": 10
     },
+    "Docs\\Images\\Icon-03a.svg": {
+      "RelativePath": "Docs\\Images\\Icon-03a.svg",
+      "LastWriteTime": "2026-08-08T17:19:31.7891991+03:00",
+      "FileHash": "8357CAAFC5D11C26DF57CFE298B5D20AD4A9CB897170E70EF93138A3DA44A8E6",
+      "FileSize": 2688,
+      "ContextNote": "",
+      "PackingMode": 20
+    },
+    "Docs\\Images\\Icon-03b.svg": {
+      "RelativePath": "Docs\\Images\\Icon-03b.svg",
+      "LastWriteTime": "2026-08-08T19:02:26.0501989+03:00",
+      "FileHash": "7BFD4E66748CCAE1D7CBD7A05B52042E95BE52670FDB624800B14D45B325528F",
+      "FileSize": 2484,
+      "ContextNote": "",
+      "PackingMode": 20
+    },
     "OzzTools\\OzzContextGen.ctxgen": {
       "RelativePath": "OzzTools\\OzzContextGen.ctxgen",
-      "LastWriteTime": "2026-11-07T07:53:06.2282192+03:00",
-      "FileHash": "758A7A3CE8368D21C46A132DF24E08A6263B8BB62F26430FC7523E67F95CA1F2",
-      "FileSize": 47370,
+      "LastWriteTime": "2026-12-01T02:55:10.8294074+03:00",
+      "FileHash": "9265FAA23617D23D4EDAA536A6070CE669DE08E17EE7438F9BDFDDF3938C35B2",
+      "FileSize": 48886,
       "ContextNote": "OzzContextGen file for source code pack",
       "PackingMode": 10
     },
     "OzzTools\\OzzContextGenStructure.ctxgen": {
       "RelativePath": "OzzTools\\OzzContextGenStructure.ctxgen",
-      "LastWriteTime": "2026-10-19T08:09:54.8404551+03:00",
-      "FileHash": "E51E8CD44D6EEEB3363325DD676041CDD45847DAA55B200738CEE1858D070B0F",
-      "FileSize": 48533,
+      "LastWriteTime": "2026-11-07T07:54:12.3378982+03:00",
+      "FileHash": "E93AB9B840F6AA750F03021B3E8683CBA7DFC93EDF1BA4DA859CF4775ED132FC",
+      "FileSize": 49707,
       "ContextNote": "OzzContextGen file for structure of this repository",
       "PackingMode": 10
     },
@@ -118,9 +135,9 @@
     },
     "Source\\OzzContextGen.Core\\CodeCrawler.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\CodeCrawler.cs",
-      "LastWriteTime": "2026-09-27T19:13:55.6089064+03:00",
-      "FileHash": "7ECD5003ED9D91EFFB0DF5083383CECBEA8327A8037EFED96786C578C410AC42",
-      "FileSize": 4597,
+      "LastWriteTime": "2026-11-27T21:33:32.0999647+03:00",
+      "FileHash": "9EB89EDED335490C01933A9AC016F263026D0A458843628ECACC69B5C91A1DA1",
+      "FileSize": 4722,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -134,17 +151,17 @@
     },
     "Source\\OzzContextGen.Core\\PackerEngine.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\PackerEngine.cs",
-      "LastWriteTime": "2026-11-06T21:43:11.2346213+03:00",
-      "FileHash": "A7DE36EEA345C7A7EA753A92F1DBAF7709FE74BFFF94D916E02233714897CBA9",
-      "FileSize": 11354,
+      "LastWriteTime": "2026-12-01T02:39:46.6337066+03:00",
+      "FileHash": "3FA88DBDCECAF67CF63E0FDF33E043327981FF516525954620458D58CFC57AA0",
+      "FileSize": 12915,
       "ContextNote": "",
       "PackingMode": 20
     },
     "Source\\OzzContextGen.Core\\StateService.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\StateService.cs",
-      "LastWriteTime": "2026-10-18T20:28:11.160645+03:00",
-      "FileHash": "6245AC399F9FBD577F036FE4A63671A70A8149191C8624AAC392655D93CD5144",
-      "FileSize": 5377,
+      "LastWriteTime": "2026-12-01T02:39:56.6578015+03:00",
+      "FileHash": "83832024E28EF251CA7045B52CEEED77F74EEF6E923B3ECD01B2888EFB2C4837",
+      "FileSize": 5577,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -182,9 +199,9 @@
     },
     "Source\\OzzContextGen.Core\\Models\\ContextStateProfile.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\Models\\ContextStateProfile.cs",
-      "LastWriteTime": "2026-10-18T20:27:27.4860127+03:00",
-      "FileHash": "4731A5976E10C9675FD5FF6692F0C09A0360153902B370E3691EA7CA5689AC27",
-      "FileSize": 3464,
+      "LastWriteTime": "2026-12-01T02:32:54.4199002+03:00",
+      "FileHash": "09FDD422E34F59BBAD8F1D4CC5AC2C7F0C242A523920F642128312FB4D92799D",
+      "FileSize": 3637,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -206,25 +223,25 @@
     },
     "Source\\OzzContextGen.Core\\Models\\FileContextEntry.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\Models\\FileContextEntry.cs",
-      "LastWriteTime": "2026-10-18T20:27:27.6603898+03:00",
-      "FileHash": "B07AEECD7ABC9CD574B9F797E0328F6D6AE6C7EA0F45CA726BE73F5568850C49",
-      "FileSize": 3075,
+      "LastWriteTime": "2026-11-27T21:30:32.2353951+03:00",
+      "FileHash": "ABB93B09DA3F805A0C241F6CF0285258ACC117E40529E2D4A22DD929298F5F78",
+      "FileSize": 3600,
       "ContextNote": "",
       "PackingMode": 20
     },
     "Source\\OzzContextGen.Core\\Models\\SourceLanguage.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\Models\\SourceLanguage.cs",
-      "LastWriteTime": "2026-06-27T21:46:13.404276+03:00",
-      "FileHash": "A5251237F11FEDBE83A745E9B3A6AC6DAC61F24124D72516968F24A04849EA37",
-      "FileSize": 1412,
+      "LastWriteTime": "2026-11-27T21:30:31.9700017+03:00",
+      "FileHash": "C1F04468D1F712C075D55D027D70665271477AC11F6DDBFB03096E39CCD8C3EF",
+      "FileSize": 1532,
       "ContextNote": "",
       "PackingMode": 20
     },
     "Source\\OzzContextGen.Core\\Models\\SourceLanguages.cs": {
       "RelativePath": "Source\\OzzContextGen.Core\\Models\\SourceLanguages.cs",
-      "LastWriteTime": "2026-09-27T19:21:43.1108121+03:00",
-      "FileHash": "344C0C8C5EDCE152B57A2D25E352D5B69E38406A50C76AE15D2E609B376E6864",
-      "FileSize": 11704,
+      "LastWriteTime": "2026-11-27T21:30:32.1137639+03:00",
+      "FileHash": "D62D81F295FEF5E5FFDDCA3B1F90DC3C538119E381FC098EE160082AF4F25738",
+      "FileSize": 13377,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -246,25 +263,25 @@
     },
     "Source\\OzzContextGen.i18n\\LocalizedStrings.Designer.cs": {
       "RelativePath": "Source\\OzzContextGen.i18n\\LocalizedStrings.Designer.cs",
-      "LastWriteTime": "2026-11-06T23:11:52.0927077+03:00",
-      "FileHash": "5B670F0EFB19314886D885F913C2B11E47264DC1A2AB09CCC15FDA061CD0CF56",
-      "FileSize": 32204,
+      "LastWriteTime": "2026-12-01T02:50:46.1873084+03:00",
+      "FileHash": "6B0362F53E31961CA3A222A420A40212A2EA5FA0D468C876AB815F4493A6374D",
+      "FileSize": 33063,
       "ContextNote": "This file is auto-generated and contains designer code.",
       "PackingMode": 10
     },
     "Source\\OzzContextGen.i18n\\LocalizedStrings.resx": {
       "RelativePath": "Source\\OzzContextGen.i18n\\LocalizedStrings.resx",
-      "LastWriteTime": "2026-11-06T23:07:13.5235842+03:00",
-      "FileHash": "85CC48D1D26A4A4D568D92D6E8C75D4BCCAE9F45DDA4CD281A414E71F54F21BB",
-      "FileSize": 15867,
+      "LastWriteTime": "2026-12-01T02:50:46.0810056+03:00",
+      "FileHash": "419F89DF155290145CD8A0905B6E19F0A8D634C140209EB8E67D1AC6B977A805",
+      "FileSize": 16215,
       "ContextNote": "This file contains localizable resources.",
       "PackingMode": 10
     },
     "Source\\OzzContextGen.i18n\\LocalizedStrings.tr.resx": {
       "RelativePath": "Source\\OzzContextGen.i18n\\LocalizedStrings.tr.resx",
-      "LastWriteTime": "2026-11-06T23:07:13.5747085+03:00",
-      "FileHash": "653ECA53FB15B0E8F4918BDDE003B1B0BA572C610DDD205D67C55109BF055A9D",
-      "FileSize": 16202,
+      "LastWriteTime": "2026-12-01T02:50:46.1182639+03:00",
+      "FileHash": "DBAA6734E52794E22B41B3BF10D2524AB50B49C26D1AC1C19515C6FA3F00BC78",
+      "FileSize": 16563,
       "ContextNote": "This file contains localizable resources.",
       "PackingMode": 10
     },
@@ -302,9 +319,9 @@
     },
     "Source\\OzzContextGen.WPF\\MainWindow.xaml": {
       "RelativePath": "Source\\OzzContextGen.WPF\\MainWindow.xaml",
-      "LastWriteTime": "2026-11-06T23:29:38.2770291+03:00",
-      "FileHash": "CA97E577FC6F6E7963F43B3016C2F25F97DC93857FEBC4E037C115D6CB4BF736",
-      "FileSize": 36207,
+      "LastWriteTime": "2026-12-01T02:50:45.9874309+03:00",
+      "FileHash": "D26D807F2E82CF8C15B1AD6F9EE760604B4804E0F5F999E30D79170E2EB20A1E",
+      "FileSize": 37326,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -406,9 +423,9 @@
     },
     "Source\\OzzContextGen.WPF\\ViewModels\\MainViewModel.cs": {
       "RelativePath": "Source\\OzzContextGen.WPF\\ViewModels\\MainViewModel.cs",
-      "LastWriteTime": "2026-11-06T23:31:53.2898599+03:00",
-      "FileHash": "F50C4F70BB6E9970CF2D0B7F65B30B3561E737B2E74FD5AFA0332184C7D26E12",
-      "FileSize": 25439,
+      "LastWriteTime": "2026-12-01T02:50:45.7874683+03:00",
+      "FileHash": "6F4766A285E241B2B6373668C4815BED3D5DE15FEB2D961F4DE57C4E15CE02E6",
+      "FileSize": 27614,
       "ContextNote": "",
       "PackingMode": 20
     },
@@ -491,6 +508,38 @@
       "FileSize": 8868,
       "ContextNote": "This file is a markdown document and may not contain source code.",
       "PackingMode": 10
+    },
+    "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdown_Large.svg": {
+      "RelativePath": "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdown_Large.svg",
+      "LastWriteTime": "2026-08-02T21:03:05.2796901+03:00",
+      "FileHash": "D828A160C569A1EB2D30D4BC35AEABE51511CC09858DF47D691C3F241DF1E31F",
+      "FileSize": 2125,
+      "ContextNote": "",
+      "PackingMode": 20
+    },
+    "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc_Large.svg": {
+      "RelativePath": "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc_Large.svg",
+      "LastWriteTime": "2026-07-31T01:24:36.3072632+03:00",
+      "FileHash": "CB879DF8C682A52AE0BA6F226BFDFAB94AA6D8B8000083F77C4E28FE1945A935",
+      "FileSize": 1366,
+      "ContextNote": "",
+      "PackingMode": 20
+    },
+    "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc2_Large.svg": {
+      "RelativePath": "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc2_Large.svg",
+      "LastWriteTime": "2026-07-31T14:49:07.1922771+03:00",
+      "FileHash": "D48FAE7DCC8E7209D8858D25E36F15F4B664C189A2B15BC340ABB808C2A61331",
+      "FileSize": 1366,
+      "ContextNote": "",
+      "PackingMode": 20
+    },
+    "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc2b_Large.svg": {
+      "RelativePath": "Source\\OzzMarkdown\\Docs\\Images\\OzzMarkdownDoc2b_Large.svg",
+      "LastWriteTime": "2026-07-31T14:57:27.191802+03:00",
+      "FileHash": "E7D13A23A4DC8BCA425C9609F9B341DEC43353761DB30584B60DC05F4A542830",
+      "FileSize": 1366,
+      "ContextNote": "",
+      "PackingMode": 20
     },
     "Source\\OzzMarkdown\\Installers\\OzzMarkdown.Setup.iss": {
       "RelativePath": "Source\\OzzMarkdown\\Installers\\OzzMarkdown.Setup.iss",

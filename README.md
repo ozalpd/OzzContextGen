@@ -111,6 +111,7 @@ OzzContextGen/
 - Include relative file paths as section headers; WPF displays a Markdown preview after generating the output
 - Per-profile file type selection — choose which suffixes each `.ctxgen` profile scans; persisted between sessions
 - WPF live filtering by relative file path, a filtered-result count, and bulk packing-mode changes for filtered files
+- WPF status bar shows the last analysis change count, with new, modified, and deleted counts in a tooltip; it is independent of the file filter
 - WPF toolbar picker for up to 10 recently opened or saved `.ctxgen` profiles, persisted in application settings; displays the active profile's filename
 - Profile-relative source paths — a profile's source path may be stored relative to the `.ctxgen` file and is resolved to an absolute path at runtime, keeping profiles portable
 - Per-profile folder exclusion management with dedicated editor dialog and centralized sensible defaults

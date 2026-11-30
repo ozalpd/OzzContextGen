@@ -122,7 +122,25 @@ namespace OzzContextGen.i18n {
                 return ResourceManager.GetString("Cancel", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Changes: {0:N0}.
+        /// </summary>
+        public static string ChangeCount {
+            get {
+                return ResourceManager.GetString("ChangeCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up the last analysis breakdown.
+        /// </summary>
+        public static string ChangeCountTooltip {
+            get {
+                return ResourceManager.GetString("ChangeCountTooltip", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Successfully completed Packing and Profile update.
         /// </summary>
