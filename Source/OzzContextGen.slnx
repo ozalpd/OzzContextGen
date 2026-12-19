@@ -10,5 +10,6 @@
   <Project Path="OzzContextGen.i18n/OzzContextGen.i18n.csproj" />
   <Project Path="OzzContextGen.WPF/OzzContextGen.WPF.csproj" />
   <Project Path="OzzMarkdown/OzzMarkdown.Core/OzzMarkdown.Core.csproj" />
+  <Project Path="OzzMarkdown/OzzMarkdown.i18n/OzzMarkdown.i18n.csproj" />
   <Project Path="OzzMarkdown/OzzWpf.Core/OzzWpf.Core.csproj" />
 </Solution>

@@ -24,6 +24,6 @@
 		<ProjectReference Include="..\OzzContextGen.i18n\OzzContextGen.i18n.csproj" />
 		<ProjectReference Include="..\OzzMarkdown\OzzMarkdown.Core\OzzMarkdown.Core.csproj" />
 		<ProjectReference Include="..\OzzMarkdown\OzzWpf.Core\OzzWpf.Core.csproj" />
+		<ProjectReference Include="..\OzzMarkdown/OzzMarkdown.i18n/OzzMarkdown.i18n.csproj" />
 	</ItemGroup>
-
 </Project>
