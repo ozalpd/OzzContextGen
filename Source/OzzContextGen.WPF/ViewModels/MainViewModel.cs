@@ -46,6 +46,10 @@ public class MainViewModel : AbstractViewModel
         ShowAboutCommand = new RelayCommand(ShowAboutDialog);
         PackingModeModeValues = GetValues<PackingMode>();
         PackLayoutValues = GetValues<PackLayout>();
+        PackingModeFilters = CreateFilters<PackingMode>(LocalizedStrings.AllPackingModes);
+        ChangeTypeFilters = CreateFilters<ChangeType>(LocalizedStrings.AllStatuses);
+        _selectedPackingModeFilter = PackingModeFilters[0];
+        _selectedChangeTypeFilter = ChangeTypeFilters[0];
         PromptPresets = CtxDefaults.SampleSystemPrompts;
 
         PropertyChanged += OnPropertyChanged;
@@ -55,7 +59,17 @@ public class MainViewModel : AbstractViewModel
         FilteredFiles.Filter = obj =>
             obj is FileChangeViewModel vm &&
             (string.IsNullOrEmpty(_searchText) ||
-             vm.RelativePath.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+             vm.RelativePath.Contains(_searchText, StringComparison.OrdinalIgnoreCase)) &&
+            (!_selectedPackingModeFilter.Value.HasValue || vm.PackingMode == _selectedPackingModeFilter.Value) &&
+            (!_selectedChangeTypeFilter.Value.HasValue || vm.Change == _selectedChangeTypeFilter.Value);
+        var liveView = (ICollectionViewLiveShaping)FilteredFiles;
+        liveView.LiveFilteringProperties.Add(nameof(FileChangeViewModel.PackingMode));
+        liveView.IsLiveFiltering = true;
+        ((INotifyCollectionChanged)FilteredFiles).CollectionChanged += (_, _) =>
+        {
+            RaisePropertyChanged(nameof(FilteredFilesCount));
+            BulkEditPackingModeCommand.RaiseCanExecuteChanged();
+        };
 
         var settings = AppSettings.GetAppSettings();
         foreach (var path in settings.RecentFiles.Where(File.Exists))
@@ -84,7 +98,15 @@ public class MainViewModel : AbstractViewModel
 
     public IEnumerable<EnumValueItem<PackLayout>> PackLayoutValues { get; private set; } = Array.Empty<EnumValueItem<PackLayout>>();
 
+    public record FilterOption<T>(T? Value, string DisplayValue) where T : struct, Enum;
 
+    private static IReadOnlyList<FilterOption<T>> CreateFilters<T>(string allLabel) where T : struct, Enum =>
+        new[] { new FilterOption<T>(null, allLabel) }
+            .Concat(GetValues<T>().Select(item => new FilterOption<T>(item.Value, item.DisplayValue)))
+            .ToArray();
+
+    public IReadOnlyList<FilterOption<PackingMode>> PackingModeFilters { get; }
+    public IReadOnlyList<FilterOption<ChangeType>> ChangeTypeFilters { get; }
 
     public bool HasNewerVersion
     {
@@ -362,7 +384,7 @@ public class MainViewModel : AbstractViewModel
 
     public ICollectionView FilteredFiles { get; }
 
-    public int FilteredFilesCount => FilteredFiles.Cast<FileChangeViewModel>().Count();
+    public int FilteredFilesCount => ((ListCollectionView)FilteredFiles).Count;
 
     public string SearchText
     {
@@ -373,13 +395,48 @@ public class MainViewModel : AbstractViewModel
             {
                 _searchText = value;
                 RaisePropertyChanged(nameof(SearchText));
-                FilteredFiles.Refresh();
-                RaisePropertyChanged(nameof(FilteredFilesCount));
-                BulkEditPackingModeCommand.RaiseCanExecuteChanged();
+                RefreshFileFilter();
             }
         }
     }
     private string _searchText = string.Empty;
+
+    public FilterOption<PackingMode> SelectedPackingModeFilter
+    {
+        get => _selectedPackingModeFilter;
+        set
+        {
+            if (_selectedPackingModeFilter != value)
+            {
+                _selectedPackingModeFilter = value;
+                RaisePropertyChanged(nameof(SelectedPackingModeFilter));
+                RefreshFileFilter();
+            }
+        }
+    }
+    private FilterOption<PackingMode> _selectedPackingModeFilter;
+
+    public FilterOption<ChangeType> SelectedChangeTypeFilter
+    {
+        get => _selectedChangeTypeFilter;
+        set
+        {
+            if (_selectedChangeTypeFilter != value)
+            {
+                _selectedChangeTypeFilter = value;
+                RaisePropertyChanged(nameof(SelectedChangeTypeFilter));
+                RefreshFileFilter();
+            }
+        }
+    }
+    private FilterOption<ChangeType> _selectedChangeTypeFilter;
+
+    private void RefreshFileFilter()
+    {
+        FilteredFiles.Refresh();
+        RaisePropertyChanged(nameof(FilteredFilesCount));
+        BulkEditPackingModeCommand.RaiseCanExecuteChanged();
+    }
 
     public string ResolvedSourcePath
     {
@@ -701,7 +758,9 @@ public class MainViewModel : AbstractViewModel
 
     private bool CanBulkEditPackingMode()
     {
-        return !string.IsNullOrWhiteSpace(SearchText) && FilteredFilesCount > 0;
+        return (!string.IsNullOrWhiteSpace(SearchText) ||
+                SelectedPackingModeFilter.Value.HasValue || SelectedChangeTypeFilter.Value.HasValue) &&
+               FilteredFilesCount > 0;
     }
 
     private void BulkEditPackingMode()

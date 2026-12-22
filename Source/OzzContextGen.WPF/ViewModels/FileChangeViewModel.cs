@@ -17,6 +17,7 @@ namespace OzzContextGen.WPF.ViewModels
 
         public string RelativePath => _summary.RelativePath;
         public string AbsolutePath => _summary.AbsolutePath;
+        public ChangeType Change => _summary.Change;
         public string ChangeType => _summary.Change.ToString();
 
         public string FileName => Path.GetFileName(_summary.RelativePath);

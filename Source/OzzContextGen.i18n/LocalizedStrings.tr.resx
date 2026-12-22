@@ -246,6 +246,12 @@
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
   </data>
+  <data name="AllPackingModes" xml:space="preserve">
+    <value>Tüm modlar</value>
+  </data>
+  <data name="AllStatuses" xml:space="preserve">
+    <value>Tüm durumlar</value>
+  </data>
   <data name="FilePath" xml:space="preserve">
     <value>Dosya Yolu</value>
   </data>

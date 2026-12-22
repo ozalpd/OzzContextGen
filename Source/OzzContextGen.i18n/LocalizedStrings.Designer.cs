@@ -79,6 +79,24 @@ namespace OzzContextGen.i18n {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All modes.
+        /// </summary>
+        public static string AllPackingModes {
+            get {
+                return ResourceManager.GetString("AllPackingModes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All statuses.
+        /// </summary>
+        public static string AllStatuses {
+            get {
+                return ResourceManager.GetString("AllStatuses", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Analyze Changes.
         /// </summary>
         public static string AnalyzeChanges {

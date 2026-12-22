@@ -72,8 +72,8 @@ Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`,
 
 | View | ViewModel | Purpose |
 |---|---|---|
-| *(MainWindow.xaml)* | `MainViewModel` | Main application window. Hosts the file DataGrid with `SearchText` / `FilteredFiles` filtering and all primary commands. |
-| `BulkPackingModeEdit` | `BulkPackingModeEditVM` | Dialog that applies a single `PackingMode` to all currently-filtered `FileChangeViewModel` items. `BulkEditPackingModeCommand` is only enabled when `SearchText` is non-empty and at least one filtered file exists. |
+| *(MainWindow.xaml)* | `MainViewModel` | Main application window. Hosts the file DataGrid with combined path, packing mode, and change status filters and all primary commands. |
+| `BulkPackingModeEdit` | `BulkPackingModeEditVM` | Dialog that applies a single `PackingMode` to all currently-filtered `FileChangeViewModel` items. `BulkEditPackingModeCommand` is enabled when at least one filter is active and at least one filtered file exists. |
 | `ExcludedFoldersEdit` | `ExcludedFoldersEditVM` | Dialog for editing the per-profile excluded folder list. |
 | `MarkdownView` | *(no dedicated VM)* | Preview window that renders the generated Markdown pack via `MarkdownViewer` (WebView2 wrapper from `OzzWpf.Core`). |
 
