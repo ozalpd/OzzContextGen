@@ -434,10 +434,8 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="120" MinHeight="60"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="299*" MinHeight="100"/>
-                            <RowDefinition Height="57*"/>
+                            <RowDefinition Height="5"/>
+                            <RowDefinition Height="*" MinHeight="130"/>
                         </Grid.RowDefinitions>
 
                         <!-- Pack Layout -->
@@ -468,24 +466,40 @@
                                  GotFocus="LlmAndPrompts_GotFocus"
                                  LostFocus="LlmAndPrompts_LostFocus"/>
 
-                        <!-- System Prompt Header & Presets -->
-                        <TextBlock Grid.Row="5" Margin="8,0,8,0"
-                                   Text="{x:Static i18n:LocalizedStrings.SystemPrompt}"
-                                   FontWeight="Bold" VerticalAlignment="Center"/>
-                        <ComboBox Grid.Column="1" Grid.Row="5" MinWidth="150" Margin="8,4,8,4"
-                                  ItemsSource="{Binding PromptPresets}"
-                                  DisplayMemberPath="Key"
-                                  SelectedItem="{Binding SelectedPromptPreset, Mode=TwoWay}"
-                                  ToolTip="{x:Static i18n:LocalizedStrings.PromptPresets}"/>
+                        <GridSplitter Grid.Row="4" Grid.ColumnSpan="2" Height="5"
+                                      HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                      ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                                      Background="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"/>
 
-                        <!-- System Prompt Editor -->
-                        <TextBox x:Name="SystemPromptTextBox"
-                                 Text="{Binding SystemPrompt, UpdateSourceTrigger=PropertyChanged}"
-                                 Grid.Row="6" Margin="8,0,8,8"
-                                 AcceptsReturn="True" TextWrapping="Wrap"
-                                 VerticalScrollBarVisibility="Auto" Grid.ColumnSpan="2"
-                                 GotFocus="LlmAndPrompts_GotFocus"
-                                 LostFocus="LlmAndPrompts_LostFocus" Grid.RowSpan="2"/>
+                        <Grid Grid.Row="5" Grid.ColumnSpan="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*" MinHeight="100"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- System Prompt Header & Presets -->
+                            <TextBlock Margin="8,0,8,0"
+                                       Text="{x:Static i18n:LocalizedStrings.SystemPrompt}"
+                                       FontWeight="Bold" VerticalAlignment="Center"/>
+                            <ComboBox Grid.Column="1" MinWidth="150" Margin="8,4,8,4"
+                                      ItemsSource="{Binding PromptPresets}"
+                                      DisplayMemberPath="Key"
+                                      SelectedItem="{Binding SelectedPromptPreset, Mode=TwoWay}"
+                                      ToolTip="{x:Static i18n:LocalizedStrings.PromptPresets}"/>
+
+                            <!-- System Prompt Editor -->
+                            <TextBox x:Name="SystemPromptTextBox"
+                                     Text="{Binding SystemPrompt, UpdateSourceTrigger=PropertyChanged}"
+                                     Grid.Row="1" Margin="8,0,8,8"
+                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto" Grid.ColumnSpan="2"
+                                     GotFocus="LlmAndPrompts_GotFocus"
+                                     LostFocus="LlmAndPrompts_LostFocus"/>
+                        </Grid>
                     </Grid>
                 </TabItem>
 
