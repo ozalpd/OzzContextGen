@@ -1,4 +1,5 @@
-﻿using OzzContextGen.WPF.Models;
+﻿using OzzContextGen.i18n;
+using OzzContextGen.WPF.Models;
 using OzzContextGen.WPF.ViewModels;
 using OzzMarkdown.Core.Models;
 using System.Windows;
@@ -20,6 +21,7 @@ namespace OzzContextGen.WPF
         {
             InitializeComponent();
             _filePathToOpen = filePathToOpen;
+
             SourceInitialized += MainWindow_SourceInitialized;
             Closing += MainWindow_Closing;
         }
@@ -35,6 +37,15 @@ namespace OzzContextGen.WPF
 
             if (!string.IsNullOrEmpty(_filePathToOpen))
             {
+                if (!System.IO.File.Exists(_filePathToOpen) || System.IO.Path.GetExtension(_filePathToOpen).ToLower() != ".ctxgen")
+                {
+                    System.Windows.MessageBox.Show(
+                            string.Format(LocalizedStrings.InvalidProfileFile, _filePathToOpen),
+                                          LocalizedStrings.Error,
+                                          MessageBoxButton.OK,
+                                          MessageBoxImage.Error);
+                    return;
+                }
                 _viewModel.ProfilePath = _filePathToOpen;
                 _ = _viewModel.OpenProfile(showDialog: false);
             }

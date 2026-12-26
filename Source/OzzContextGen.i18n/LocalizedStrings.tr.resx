@@ -315,6 +315,12 @@
   <data name="ProfileFileNotFound" xml:space="preserve">
     <value>Profil Dosyası Bulunamadı!</value>
   </data>
+  <data name="InvalidProfileFile" xml:space="preserve">
+    <value>'{0}' dosyası bulunamadı veya geçerli bir .ctxgen dosyası değil.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
   <data name="EstimatedTokens" xml:space="preserve">
     <value>~{0:N0} token (tahmini)</value>
   </data>

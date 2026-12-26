@@ -250,6 +250,15 @@ namespace OzzContextGen.i18n {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string Error {
+            get {
+                return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to File Path.
         /// </summary>
         public static string FilePath {
@@ -582,6 +591,15 @@ namespace OzzContextGen.i18n {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to The file '{0}' does not exist or is not a valid .ctxgen file.
+        /// </summary>
+        public static string InvalidProfileFile {
+            get {
+                return ResourceManager.GetString("InvalidProfileFile", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Profile File Not Found!.
         /// </summary>
