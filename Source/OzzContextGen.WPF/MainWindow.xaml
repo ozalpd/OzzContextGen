@@ -436,25 +436,26 @@
                             <RowDefinition Height="120" MinHeight="60"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*" MinHeight="100"/>
+                            <RowDefinition Height="299*" MinHeight="100"/>
+                            <RowDefinition Height="57*"/>
                         </Grid.RowDefinitions>
 
                         <!-- Pack Layout -->
-                        <TextBlock Grid.Row="0" VerticalAlignment="Center" Margin="8,4"
+                        <TextBlock VerticalAlignment="Center" Margin="8,0,8,0"
                                    Text="{x:Static i18n:LocalizedStrings.PackLayout}"
                                    FontWeight="Bold"/>
-                        <ComboBox Grid.Column="1" Grid.Row="0" ItemsSource="{Binding PackLayoutValues}"
+                        <ComboBox ItemsSource="{Binding PackLayoutValues}"
                                   SelectedValue="{Binding Layout, Mode=TwoWay}"
                                   DisplayMemberPath="DisplayValue"
                                   SelectedValuePath="Value"
                                   ToolTip="{x:Static i18n:LocalizedStrings.PackLayout}"
-                                  VerticalAlignment="Center" MinWidth="110"/>
+                                  VerticalAlignment="Center" MinWidth="110" Grid.ColumnSpan="2" Margin="102,0,0,0"/>
 
                         <!-- Layout Header (Tree Header) -->
-                        <TextBlock Grid.Column="0" Grid.Row="1" Text="Header:" VerticalAlignment="Center" Margin="8,4"
+                        <TextBlock Grid.Column="0" Grid.Row="1" Text="Header:" VerticalAlignment="Center" Margin="8,0,8,0"
                                    FontWeight="Bold"/>
-                        <TextBox Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" Margin="0"
-                                 Text="{Binding LayoutHeader, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox Grid.Row="1" VerticalAlignment="Center" Margin="102,0,0,0"
+                                 Text="{Binding LayoutHeader, UpdateSourceTrigger=PropertyChanged}" Grid.ColumnSpan="2"/>
 
                         <!-- Project Description -->
                         <TextBlock Text="{x:Static i18n:LocalizedStrings.Description}" Grid.Row="2"
@@ -468,10 +469,10 @@
                                  LostFocus="LlmAndPrompts_LostFocus"/>
 
                         <!-- System Prompt Header & Presets -->
-                        <TextBlock Grid.Row="5" Margin="8,4"
+                        <TextBlock Grid.Row="5" Margin="8,0,8,0"
                                    Text="{x:Static i18n:LocalizedStrings.SystemPrompt}"
                                    FontWeight="Bold" VerticalAlignment="Center"/>
-                        <ComboBox Grid.Column="1" Grid.Row="5" MinWidth="150" Margin="8,4"
+                        <ComboBox Grid.Column="1" Grid.Row="5" MinWidth="150" Margin="8,4,8,4"
                                   ItemsSource="{Binding PromptPresets}"
                                   DisplayMemberPath="Key"
                                   SelectedItem="{Binding SelectedPromptPreset, Mode=TwoWay}"
@@ -484,7 +485,7 @@
                                  AcceptsReturn="True" TextWrapping="Wrap"
                                  VerticalScrollBarVisibility="Auto" Grid.ColumnSpan="2"
                                  GotFocus="LlmAndPrompts_GotFocus"
-                                 LostFocus="LlmAndPrompts_LostFocus"/>
+                                 LostFocus="LlmAndPrompts_LostFocus" Grid.RowSpan="2"/>
                     </Grid>
                 </TabItem>
 

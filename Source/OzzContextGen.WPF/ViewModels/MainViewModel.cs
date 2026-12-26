@@ -490,10 +490,10 @@ public class MainViewModel : AbstractViewModel
         if (showDialog)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog { Filter = LocalizedStrings.ProfileFileFilter };
-            if (dialog.ShowDialog() == true)
-            {
-                ProfilePath = dialog.FileName;
-            }
+            if (dialog.ShowDialog() != true)
+                return;
+
+            ProfilePath = dialog.FileName;
         }
         else if (string.IsNullOrEmpty(ProfilePath) || !File.Exists(ProfilePath))
         {
@@ -502,6 +502,9 @@ public class MainViewModel : AbstractViewModel
         }
 
         var profile = await _stateService.LoadProfileAsync(ProfilePath);
+        SearchText = string.Empty;
+        SelectedPackingModeFilter = PackingModeFilters[0];
+        SelectedChangeTypeFilter = ChangeTypeFilters[0];
         ChangeCountText = string.Empty;
         _currentProfile = profile;
         SourcePath = profile.TargetSourcePath;

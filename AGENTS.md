@@ -93,7 +93,7 @@ Source/
 - `.ctxgen` JSON profile files persist `SelectedSuffixes` and `IncludeImages` between sessions (`StateService`, `ContextStateProfile`)
 - File-change diff analysis: New / Modified / Unchanged / Deleted (`StateService.AnalyzeChangesAsync`); content-based via SHA-256 `FileHash` (size + timestamp are only a fast path); `LatestSourceWriteAt` on the profile records the newest file write time observed, for comparison with `LastPackedAt`; per-file state stored as `FileContextEntry` (includes `ContextNote` for optional per-file annotations)
 - WPF MVVM GUI: browse source, open/save profile, analyze changes, pack context; round-trips `ProfileName`, `SelectedSuffixes`, and `IncludeImages` on save
-- DataGrid filtering combines case-insensitive `RelativePath` substring search with optional packing mode and change status criteria; `FilteredFiles` updates when packing modes change
+- DataGrid filtering combines case-insensitive `RelativePath` substring search with optional packing mode and change status criteria; `FilteredFiles` updates when packing modes change, and all filters reset when a profile is opened
 - Bulk packing mode editor (`BulkPackingModeEdit` dialog + `BulkPackingModeEditVM`): applies a chosen `PackingMode` to all currently-filtered files at once; command is only enabled when at least one criterion is active and produces a result
 - Per-profile folder exclusions with dialog editor (`ExcludedFoldersEdit`) and fallback defaults (`CtxDefaults`)
 - Profile metadata & system prompts: `RepoUrl`, `License`, `IsOpenSource`, `Description`, and `SystemPrompt` support with sample prompt presets

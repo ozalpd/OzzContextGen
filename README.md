@@ -110,7 +110,7 @@ OzzContextGen/
 - Generate a single Markdown file with a safe-length code fence for each non-empty text file and an explicit marker for empty files
 - Include relative file paths as section headers; WPF displays a Markdown preview after generating the output
 - Per-profile file type selection — choose which suffixes each `.ctxgen` profile scans; persisted between sessions
-- WPF combined filtering by relative file path, packing mode, and change status, a filtered-result count, and bulk packing-mode changes for filtered files
+- WPF combined filtering by relative file path, packing mode, and change status, a filtered-result count, and bulk packing-mode changes for filtered files; filters reset when a profile is opened
 - WPF status bar shows the last analysis change count, with new, modified, and deleted counts in a tooltip; it is independent of the file filter
 - WPF toolbar picker for up to 10 recently opened or saved `.ctxgen` profiles, persisted in application settings; displays the active profile's filename
 - Profile-relative source paths — a profile's source path may be stored relative to the `.ctxgen` file and is resolved to an absolute path at runtime, keeping profiles portable
