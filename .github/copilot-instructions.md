@@ -68,6 +68,16 @@ Binary images (`.png`, `.jpg`, `.jpeg`, `.ico`, `.gif`, `.bmp`, `.webp`, `.tif`,
 - `AppSettings` (`Models/AppSettings.cs`): Singleton (thread-safe lazy init); persists `UiCulture`, `MainWindowPosition`, and `RecentFiles` as JSON to `%AppData%/OzzContextGen/wpfsettings.json`. Call `GetAppSettings()` to read, `Save()` to write.
 - `WindowPosition` (`OzzWpf.Core/Models/WindowPosition.cs`): Holds window geometry (`Top`, `Left`, `Width`, `Height`). `GetWindowPositions(window)` captures current state; `SetWindowPositions(window)` restores it with virtual-screen boundary clamping. Namespace: `OzzWpf.Core.Models`.
 
+### WPF Command-Line Startup
+
+`App.xaml.cs` passes the first argument as the profile path and remaining arguments to `MainWindow`. The profile must be an existing `.ctxgen` file; with no output option it is only opened. `-output <path>`, `-o <path>`, and `--output <path>` generate Markdown and update the profile. The output directory must exist and the output path must differ from the profile. The following options require an output path and can be combined in any order after the profile:
+
+- `--if-newer` / `-d`: pack if output is missing, a selected source file has `New` status, or a selected source file is strictly newer than the output. New files count even when their timestamps are older; selected metadata-only files and enabled images count, excluded files do not. Otherwise the output and profile remain unchanged. `PackerEngine.NeedsPacking` compares timestamps; profile-setting changes and content changes preserving timestamps are not independent triggers.
+- `--remove-deleted`: remove `Deleted` entries before packing; any removal forces packing even with `--if-newer`, and the cleaned profile is saved with the pack. An empty pack is allowed when removal leaves no selected files. Without this flag, deletions alone do not trigger packing.
+- `--exit-after-pack`: suppress preview and close after a successful pack or an up-to-date skip. Errors leave the window open; this is not silent/headless operation.
+
+`MainWindow` awaits profile loading and analysis before making the decision; `MainViewModel.PackContextAsync` writes the output then saves the profile. WPF startup options are separate from the console CLI's `--source`, `--output`, `--config`, and `--nohistory` parameters.
+
 ### WPF Views & ViewModels
 
 | View | ViewModel | Purpose |

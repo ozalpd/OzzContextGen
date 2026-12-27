@@ -9,6 +9,36 @@ namespace OzzContextGen.Core;
 /// </summary>
 public class PackerEngine
 {
+    /// <summary>
+    /// Returns whether the output is missing or older than any selected source file.
+    /// </summary>
+    public static bool NeedsPacking(string outputPath, IEnumerable<string> sourceFiles)
+    {
+        var output = new FileInfo(outputPath);
+        try
+        {
+            _ = output.Length;
+        }
+        catch (FileNotFoundException)
+        {
+            return true;
+        }
+        catch (DirectoryNotFoundException)
+        {
+            return true;
+        }
+
+        DateTime outputWriteTime = output.LastWriteTimeUtc;
+        foreach (string sourcePath in sourceFiles)
+        {
+            var source = new FileInfo(sourcePath);
+            _ = source.Length;
+            if (source.LastWriteTimeUtc > outputWriteTime)
+                return true;
+        }
+
+        return false;
+    }
 
     /// <summary>
     /// Generates a markdown string containing the source code of the project located at <paramref name="sourcePath"/>.

@@ -108,8 +108,9 @@ OzzContextGen/
 - Choose per-file `FullPack`, `MetadataOnly`, or `Excluded` packing modes and add context notes; large files and selected generated/configuration formats default to metadata-only
 - Optionally scan and include common binary image formats as metadata only, without reading their content into the pack; image scanning is off by default and SVG remains a text file
 - Generate a single Markdown file with a safe-length code fence for each non-empty text file and an explicit marker for empty files
-- Include relative file paths as section headers; WPF displays a Markdown preview after generating the output
+- Include relative file paths as section headers; WPF displays a Markdown preview after generating the output unless `--exit-after-pack` is used
 - Per-profile file type selection — choose which suffixes each `.ctxgen` profile scans; persisted between sessions
+- WPF command-line startup can open a profile, generate output conditionally, remove deleted entries, and exit after packing
 - WPF combined filtering by relative file path, packing mode, and change status, a filtered-result count, and bulk packing-mode changes for filtered files; filters reset when a profile is opened
 - WPF description and system-prompt editors have a draggable vertical size divider
 - WPF status bar shows the last analysis change count, with new, modified, and deleted counts in a tooltip; it is independent of the file filter
@@ -194,9 +195,40 @@ Examples of generated Markdown context files:
 - `myapp-services.md`
 - `myapp-frontend.md`
 
+## WPF command-line startup
+
+Open a profile and generate its Markdown output on startup:
+
+```powershell
+OzzContextGen.WPF.exe "C:\Projects\MyApp\profile.ctxgen" -output "C:\LLM\context.md"
+```
+
+The first argument must be an existing `.ctxgen` profile. Without options, the app opens the profile without generating output. To pack at startup, specify an output path whose directory already exists; the output path cannot be the profile path. Options can appear in any order after the profile. These are WPF startup options, separate from the console CLI options below.
+
+| Option | Aliases | Description |
+|---|---|---|
+| `-output <path>` | `-o`, `--output` | Generate Markdown at the specified path and update the profile. |
+| `--if-newer` | `-d` | Skip packing if the output is up to date. |
+| `--remove-deleted` | — | Remove deleted entries and regenerate the output when any are removed. |
+| `--exit-after-pack` | — | Exit after successful packing or an up-to-date skip. |
+
+All options other than the output option require an output path. `--exit-after-pack` skips the Markdown preview and leaves the app open with an error if packing fails. Without it, the app remains open and shows the preview when a pack is generated.
+
+```powershell
+OzzContextGen.WPF.exe "C:\Projects\MyApp\profile.ctxgen" -o "C:\LLM\context.md" --exit-after-pack
+```
+
+With `--if-newer`, output is generated when it is missing, a selected source file has `New` status, or a selected source file has a modification time strictly later than the output. A new selected file triggers regeneration even if its timestamp is older than or equal to the output. Excluded files do not count; selected metadata-only and enabled image files do. Otherwise, an up-to-date output and profile are left unchanged. Profile-setting changes and content changes that preserve timestamps do not by themselves trigger regeneration.
+
+With `--remove-deleted`, entries identified as `Deleted` are removed before packing, including excluded entries. Removing any entries forces regeneration even with `--if-newer`; the cleaned profile is then saved with the pack. If no selected files remain after removal, an empty-file pack is generated. Without this option, deleted entries do not by themselves force regeneration.
+
+```powershell
+OzzContextGen.WPF.exe "C:\Projects\MyApp\profile.ctxgen" -o "C:\LLM\context.md" --remove-deleted --if-newer --exit-after-pack
+```
+
 ## CLI Support
 
-OzzContextGen supports command-line startup parameters.
+The separate `OzzContextGen.CLI` console frontend uses the following parameters; the WPF startup options above do not apply to it.
 
 ```bash
 OzzContextGen --source "C:\Projects\TradeJournal" --output "C:\LLMContext.md"

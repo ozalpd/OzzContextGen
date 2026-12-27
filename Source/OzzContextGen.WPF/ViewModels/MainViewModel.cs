@@ -33,10 +33,10 @@ public class MainViewModel : AbstractViewModel
         _stateService = new StateService();
 
         BrowseSourceCommand = new RelayCommand(BrowseSource);
-        OpenProfileCommand = new RelayCommand(async () => await OpenProfile());
+        OpenProfileCommand = new RelayCommand(async () => { await OpenProfile(); });
         AnalyzeChangesCommand = new RelayCommand(async () => await AnalyzeChangesAsync(), CanAnalyzeChanges);
-        PackCommand = new RelayCommand(async () => await PackContextAsync(), CanPack);
-        RemoveDeletedFilesCommand = new RelayCommand(RemoveDeletedFilesFromTrackedList, () => TrackedFiles.Any(f => f.IsDeleted));
+        PackCommand = new RelayCommand(async () => { await PackContextAsync(); }, CanPack);
+        RemoveDeletedFilesCommand = new RelayCommand(() => { RemoveDeletedFilesFromTrackedList(); }, () => TrackedFiles.Any(f => f.IsDeleted));
         SaveProfileCommand = new RelayCommand(async () => await SaveProfileAsync(), CanSaveProfile);
         EditExcludedFoldersCommand = new RelayCommand(EditExcludedFolders, CanEditExcludedFolders);
         ToggleAllSelectedCommand = new RelayCommand(ToggleAllSelected, CanToggleAllSelected);
@@ -485,20 +485,20 @@ public class MainViewModel : AbstractViewModel
         }
     }
 
-    public async Task OpenProfile(bool showDialog = true)
+    public async Task<bool> OpenProfile(bool showDialog = true)
     {
         if (showDialog)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog { Filter = LocalizedStrings.ProfileFileFilter };
             if (dialog.ShowDialog() != true)
-                return;
+                return false;
 
             ProfilePath = dialog.FileName;
         }
         else if (string.IsNullOrEmpty(ProfilePath) || !File.Exists(ProfilePath))
         {
             StatusMessage = $"{LocalizedStrings.ProfileFileNotFound}.";
-            return;
+            return false;
         }
 
         var profile = await _stateService.LoadProfileAsync(ProfilePath);
@@ -525,8 +525,11 @@ public class MainViewModel : AbstractViewModel
         else
         {
             StatusMessage = $"{LocalizedStrings.InvalidSourceFolder}";
+            RaisePropertyChanged(nameof(FilteredFilesCount));
+            return false;
         }
         RaisePropertyChanged(nameof(FilteredFilesCount));
+        return true;
     }
 
     private bool CanAnalyzeChanges() => !string.IsNullOrEmpty(SourcePath) && Directory.Exists(ResolvedSourcePath);
@@ -589,19 +592,21 @@ public class MainViewModel : AbstractViewModel
 
     private bool CanPack() => TrackedFiles.Any(f => f.IsSelected);
 
-    private async Task PackContextAsync()
+    public async Task<bool> PackContextAsync(string? outputPath = null, bool showPreview = true, bool allowEmpty = false)
     {
-        var dialog = new Microsoft.Win32.SaveFileDialog { Filter = LocalizedStrings.MarkdownFileFilter };
-        string outputPath = string.Empty;
-        if (dialog.ShowDialog() == true)
+        if (outputPath == null)
         {
-            outputPath = dialog.FileName;
+            var dialog = new Microsoft.Win32.SaveFileDialog { Filter = LocalizedStrings.MarkdownFileFilter };
+            if (dialog.ShowDialog() == true)
+            {
+                outputPath = dialog.FileName;
+            }
         }
 
         if (string.IsNullOrEmpty(outputPath))
         {
             StatusMessage = $"{LocalizedStrings.SpecifyOutputPath}.";
-            return;
+            return false;
         }
 
         StatusMessage = $"{LocalizedStrings.StartingPackingProcess}";
@@ -610,10 +615,10 @@ public class MainViewModel : AbstractViewModel
         // We are filtering only the files selected by the user on the GUI
         var selectedFiles = TrackedFiles.Where(f => f.IsSelected).Select(f => f.ToFileContextEntry()).ToList();
 
-        if (!selectedFiles.Any())
+        if (selectedFiles.Count == 0 && !allowEmpty)
         {
             StatusMessage = $"{LocalizedStrings.NoFilesSelectedForPacking}.";
-            return;
+            return false;
         }
 
         // Synchronize current UI profile state before packing
@@ -640,7 +645,8 @@ public class MainViewModel : AbstractViewModel
             await SaveProfileAsync(isPacking: true);
         }
 
-        ShowMarkdown(markdownResult);
+        if (showPreview)
+            ShowMarkdown(markdownResult);
 
         var estimate = TokenEstimator.Estimate(markdownResult);
         TokenEstimateText = string.Format(LocalizedStrings.EstimatedTokens, estimate.EstimatedTokens);
@@ -648,6 +654,7 @@ public class MainViewModel : AbstractViewModel
             estimate.AsciiChars, estimate.ExtendedLatinChars, estimate.CjkChars, estimate.OtherChars);
 
         StatusMessage = $"✓ {LocalizedStrings.CompletedProfilePacking}!";
+        return true;
     }
 
 
@@ -719,15 +726,40 @@ public class MainViewModel : AbstractViewModel
         settings.Save();
     }
 
-    private void RemoveDeletedFilesFromTrackedList()
+    private bool RemoveDeletedFilesFromTrackedList()
     {
         var deletedFiles = TrackedFiles.Where(f => f.IsDeleted).ToList();
         foreach (var file in deletedFiles)
         {
             TrackedFiles.Remove(file);
         }
+
+        return deletedFiles.Count > 0;
     }
 
+    public async Task<bool> RemoveDeletedFilesAsync(bool saveProfile)
+    {
+        var deletedPaths = TrackedFiles.Where(f => f.IsDeleted)
+            .Select(f => f.RelativePath)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (deletedPaths.Count == 0)
+            return false;
+
+
+        if (saveProfile)
+        {
+            var updatedProfile = _currentProfile with
+            {
+                TrackedFiles = _currentProfile.TrackedFiles
+                    .Where(entry => !deletedPaths.Contains(entry.Key))
+                    .ToDictionary(entry => entry.Key, entry => entry.Value, _currentProfile.TrackedFiles.Comparer)
+            };
+            await _stateService.SaveProfileAsync(ProfilePath, updatedProfile);
+            _currentProfile = updatedProfile;
+        }
+
+        return RemoveDeletedFilesFromTrackedList();
+    }
 
     private void ShowMarkdown(string markdownContent)
     {

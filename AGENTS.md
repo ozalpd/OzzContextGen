@@ -100,6 +100,16 @@ Source/
 - Dedicated tabbed detail view in WPF separating LLM prompt/description editing from per-file details
 - CLI: `--source`, `--output`, `--config`, `--nohistory` parameters
 
+## WPF Command-Line Startup
+
+`App.xaml.cs` passes the first argument as the profile path and the remaining options to `MainWindow`. The profile must be an existing `.ctxgen` file. Opening a profile without an output option does not pack. `-output <path>`, `-o <path>`, and `--output <path>` generate Markdown and update the profile; the output directory must exist and the output path must differ from the profile. The options below require an output path and can be combined in any order after the profile:
+
+- `--if-newer` / `-d`: pack when output is missing, a selected file has `New` status, or a selected file's modification time is strictly later than the output. New files count even with older timestamps; selected metadata-only files and enabled images count, excluded files do not. Otherwise output and profile are unchanged. `PackerEngine.NeedsPacking` performs the timestamp comparison; profile-setting changes and content changes that preserve timestamps are not independent triggers.
+- `--remove-deleted`: remove entries with `Deleted` status before packing. Any removal forces packing even with `--if-newer`; the cleaned profile is saved with the pack. An empty pack is allowed if removal leaves no selected files. Without this flag, deletions alone do not trigger a pack.
+- `--exit-after-pack`: suppress preview and close after a successful pack or up-to-date skip. Errors leave the window open; the application is not a silent/headless CLI.
+
+`MainWindow` awaits `MainViewModel.OpenProfile` and analysis before deciding whether to pack, and `PackContextAsync` writes the output then saves the profile. These WPF arguments are separate from the console CLI arguments.
+
 ## Planned Features (Not Yet Implemented)
 
 - `OzzContextGen.MAUI` project — mirrors WPF frontend for cross-platform support

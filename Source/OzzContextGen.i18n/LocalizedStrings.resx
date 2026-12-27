@@ -207,6 +207,12 @@
   <data name="SpecifyOutputPath" xml:space="preserve">
     <value>Error: Please specify output path</value>
   </data>
+  <data name="OutputMatchesProfile" xml:space="preserve">
+    <value>The output file cannot be the profile file.</value>
+  </data>
+  <data name="OutputUpToDate" xml:space="preserve">
+    <value>Output is up to date; packing was skipped.</value>
+  </data>
   <data name="StartingPackingProcess" xml:space="preserve">
     <value>Starting packing process</value>
   </data>

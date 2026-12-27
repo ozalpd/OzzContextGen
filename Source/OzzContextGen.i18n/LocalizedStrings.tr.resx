@@ -207,6 +207,12 @@
   <data name="SpecifyOutputPath" xml:space="preserve">
     <value>Hata: Lütfen bir çıktı dosyası yolu belirleyin</value>
   </data>
+  <data name="OutputMatchesProfile" xml:space="preserve">
+    <value>Çıktı dosyası profil dosyasıyla aynı olamaz.</value>
+  </data>
+  <data name="OutputUpToDate" xml:space="preserve">
+    <value>Çıktı güncel; paketleme atlandı.</value>
+  </data>
   <data name="StartingPackingProcess" xml:space="preserve">
     <value>Paketleme işlemi başlatılıyor</value>
   </data>

@@ -851,7 +851,25 @@ namespace OzzContextGen.i18n {
                 return ResourceManager.GetString("SpecifyOutputPath", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to The output file cannot be the profile file.
+        /// </summary>
+        public static string OutputMatchesProfile {
+            get {
+                return ResourceManager.GetString("OutputMatchesProfile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Output is up to date; packing was skipped.
+        /// </summary>
+        public static string OutputUpToDate {
+            get {
+                return ResourceManager.GetString("OutputUpToDate", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Starting OzzContextGen....
         /// </summary>

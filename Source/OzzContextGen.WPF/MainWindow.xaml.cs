@@ -1,4 +1,6 @@
-﻿using OzzContextGen.i18n;
+﻿using OzzContextGen.Core;
+using OzzContextGen.Core.Models;
+using OzzContextGen.i18n;
 using OzzContextGen.WPF.Models;
 using OzzContextGen.WPF.ViewModels;
 using OzzMarkdown.Core.Models;
@@ -14,13 +16,15 @@ namespace OzzContextGen.WPF
         private readonly AppSettings _appSettings = AppSettings.GetAppSettings();
         private MainViewModel _viewModel;
         private readonly string? _filePathToOpen;
+        private readonly string[] _startupOptions;
         private bool _isLlmAndPromptsFocused = false;
         public MainWindow() : this(null) { }
 
-        public MainWindow(string? filePathToOpen)
+        public MainWindow(string? filePathToOpen, string[]? startupOptions = null)
         {
             InitializeComponent();
             _filePathToOpen = filePathToOpen;
+            _startupOptions = startupOptions ?? Array.Empty<string>();
 
             SourceInitialized += MainWindow_SourceInitialized;
             Closing += MainWindow_Closing;
@@ -37,7 +41,7 @@ namespace OzzContextGen.WPF
 
             if (!string.IsNullOrEmpty(_filePathToOpen))
             {
-                if (!System.IO.File.Exists(_filePathToOpen) || System.IO.Path.GetExtension(_filePathToOpen).ToLower() != ".ctxgen")
+                if (!System.IO.File.Exists(_filePathToOpen) || !string.Equals(System.IO.Path.GetExtension(_filePathToOpen), ".ctxgen", StringComparison.OrdinalIgnoreCase))
                 {
                     System.Windows.MessageBox.Show(
                             string.Format(LocalizedStrings.InvalidProfileFile, _filePathToOpen),
@@ -46,8 +50,87 @@ namespace OzzContextGen.WPF
                                           MessageBoxImage.Error);
                     return;
                 }
-                _viewModel.ProfilePath = _filePathToOpen;
-                _ = _viewModel.OpenProfile(showDialog: false);
+
+                try
+                {
+                    string? outputPath = null;
+                    bool exitAfterPack = false;
+                    bool ifNewer = false;
+                    bool removeDeleted = false;
+                    for (int i = 0; i < _startupOptions.Length; i++)
+                    {
+                        string option = _startupOptions[i];
+                        if (option == "--exit-after-pack" && !exitAfterPack)
+                        {
+                            exitAfterPack = true;
+                        }
+                        else if ((option == "--if-newer" || option == "-d") && !ifNewer)
+                        {
+                            ifNewer = true;
+                        }
+                        else if (option == "--remove-deleted" && !removeDeleted)
+                        {
+                            removeDeleted = true;
+                        }
+                        else if ((option == "-o" || option == "-output" || option == "--output") && outputPath == null)
+                        {
+                            if (++i >= _startupOptions.Length || string.IsNullOrWhiteSpace(_startupOptions[i]) || _startupOptions[i].StartsWith('-'))
+                                throw new ArgumentException(LocalizedStrings.SpecifyOutputPath);
+                            outputPath = _startupOptions[i];
+                        }
+                        else
+                        {
+                            throw new ArgumentException($"{LocalizedStrings.UnknownParameter}: {option}");
+                        }
+                    }
+
+                    if ((exitAfterPack || ifNewer || removeDeleted) && outputPath == null)
+                        throw new ArgumentException(LocalizedStrings.SpecifyOutputPath);
+                    if (outputPath != null && string.Equals(System.IO.Path.GetFullPath(outputPath), System.IO.Path.GetFullPath(_filePathToOpen), StringComparison.OrdinalIgnoreCase))
+                        throw new ArgumentException(LocalizedStrings.OutputMatchesProfile);
+
+                    _viewModel.ProfilePath = _filePathToOpen;
+                    bool opened = await _viewModel.OpenProfile(showDialog: false);
+                    if (outputPath != null)
+                    {
+                        if (!opened)
+                        {
+                            System.Windows.MessageBox.Show(_viewModel.StatusMessage, LocalizedStrings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                        }
+
+                        bool removedDeleted = removeDeleted && await _viewModel.RemoveDeletedFilesAsync(saveProfile: false);
+                        if (!_viewModel.TrackedFiles.Any(f => f.IsSelected) && !removedDeleted)
+                        {
+                            System.Windows.MessageBox.Show(LocalizedStrings.NoFilesSelectedForPacking, LocalizedStrings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                        }
+
+                        if (ifNewer && !removedDeleted &&
+                            !_viewModel.TrackedFiles.Any(f => f.IsSelected && f.Change == ChangeType.New) &&
+                            !PackerEngine.NeedsPacking(outputPath,
+                                _viewModel.TrackedFiles.Where(f => f.IsSelected && !f.IsDeleted).Select(f => f.AbsolutePath)))
+                        {
+                            _viewModel.StatusMessage = LocalizedStrings.OutputUpToDate;
+                            if (exitAfterPack)
+                                Close();
+                            return;
+                        }
+
+                        bool packed = await _viewModel.PackContextAsync(outputPath, showPreview: !exitAfterPack, allowEmpty: removedDeleted);
+                        if (!packed)
+                        {
+                            System.Windows.MessageBox.Show(_viewModel.StatusMessage, LocalizedStrings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                        }
+                        if (exitAfterPack)
+                            Close();
+                    }
+                }
+                catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException or NotSupportedException)
+                {
+                    System.Windows.MessageBox.Show(ex.Message, LocalizedStrings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 
